@@ -26,11 +26,37 @@ function impliedProb(decimal) {
   return d > 1 ? 1 / d : NaN;
 }
 
-// Accepts "+170", "170", "-190", or a decimal like "2.7". Returns decimal odds.
+// Kalshi taker fee per contract: 0.07 × P × (1−P), in dollars (P = price 0..1).
+// Charged on entry; the $1 payout is fee-free. Rounds up per order in practice — ignored.
+const KALSHI_FEE_RATE = 0.07;
+
+// Kalshi/prediction-market price -> decimal odds, fee folded in.
+// "40c", "40¢" or "0.40" = pay 40¢ for a contract that pays $1.
+function kalshiToDecimal(price) {
+  const p = Number(price);
+  if (!(p > 0 && p < 1)) return NaN;
+  return 1 / (p + KALSHI_FEE_RATE * p * (1 - p));
+}
+
+// Parse a Kalshi-style price; returns 0..1 or NaN if the input isn't one.
+function kalshiPrice(raw) {
+  if (raw === null || raw === undefined) return NaN;
+  const s = String(raw).trim().replace(/\s+/g, '').toLowerCase();
+  let m = s.match(/^(\d{1,2}(?:\.\d+)?)(?:c|¢)$/);
+  if (m) return Number(m[1]) / 100;
+  m = s.match(/^0?\.\d+$/);
+  if (m) return Number(s);
+  return NaN;
+}
+
+// Accepts "+170", "170", "-190", a decimal like "2.7", or a Kalshi price ("40c", "40¢", "0.40").
+// Returns decimal odds.
 function parseOdds(raw) {
   if (raw === null || raw === undefined) return NaN;
   const s = String(raw).trim().replace(/\s+/g, '');
   if (s === '') return NaN;
+  const kp = kalshiPrice(s);
+  if (isFinite(kp)) return kalshiToDecimal(kp);
   if (/^[+-]?\d+$/.test(s)) {
     const n = Number(s);
     // A bare integer >= 100 or with a sign is American; small values are decimal.
@@ -254,6 +280,11 @@ function initTracker() {
       ['If promo side WINS', money(c.profitIfPromoWins)],
       ['If promo side LOSES', money(c.profitIfPromoLoses)],
     ];
+    const kp = kalshiPrice(f.hedgeOdds);
+    if (isFinite(kp)) {
+      const perContract = 1 / kalshiToDecimal(kp);
+      rows.splice(1, 0, ['Kalshi contracts to buy (~, fee incl.)', `${Math.round(c.hedgeStake / perContract).toLocaleString()} @ ${(kp * 100).toFixed(0)}¢`]);
+    }
     if (isFinite(c.qualifyingLoss)) rows.push(['Out-of-pocket to trigger bonus', money(c.qualifyingLoss)]);
     if (c.bonusExpectedValue) rows.push([`Bonus EV (@ ${Math.round(f.conversionRate * 100)}% conv.)`, money(c.bonusExpectedValue)]);
     calcOut.innerHTML = `
@@ -499,5 +530,5 @@ if (typeof document !== 'undefined') {
   document.addEventListener('DOMContentLoaded', initTracker);
 }
 if (typeof module !== 'undefined') {
-  module.exports = { toDecimal, impliedProb, parseOdds, computeBet, money };
+  module.exports = { toDecimal, impliedProb, parseOdds, kalshiPrice, kalshiToDecimal, computeBet, money };
 }
