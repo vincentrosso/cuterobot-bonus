@@ -21,6 +21,9 @@
     .progress { position: sticky; top: 52px; background: var(--bg); padding: 0.6rem 0; z-index: 5; font-family: var(--mono); font-size: 0.9rem; }
     .progress .bar { height: 6px; background: var(--bg-input); border-radius: 999px; overflow: hidden; margin-top: 0.3rem; }
     .progress .bar > i { display: block; height: 100%; background: var(--accent); width: 0; transition: width 0.2s; }
+    .who { display: flex; gap: 0.5rem; align-items: center; margin: 0.8rem 0; font-family: var(--mono); font-size: 0.9rem; }
+    .who button[aria-pressed="true"] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+    body:not(.who-wife) [data-who="wife"] { display: none; }
     @media print {
       header.site, footer.site, .progress, #reset, .noprint { display: none !important; }
       .job { break-inside: avoid; border-color: #999; }
@@ -52,6 +55,24 @@
     <button id="reset" class="btn ghost sm" type="button">reset all</button>
     <button class="btn ghost sm noprint" type="button" onclick="window.print()">print</button>
     · <a href="#az">Arizona 4-day alternate ↓</a></p>
+
+  <div class="who noprint">Checklist for:
+    <button class="btn ghost sm" type="button" data-set-who="me">Me</button>
+    <button class="btn ghost sm" type="button" data-set-who="wife">Wife</button>
+    <span class="dim">— separate check-offs for each</span></div>
+
+  <div class="banner" data-who="wife">
+    <strong>Her accounts — her own, start to finish.</strong>
+    <ul style="margin:0.4rem 0 0;padding-left:1.1rem">
+      <li>Her name, her phone, her card / bank account. <b>She places every bet herself</b> —
+        a book that spots one person running two accounts can void the lot.</li>
+      <li>Read each book's terms for <b>"one per household / address"</b> before she signs up.
+        If it says that, skip that book for her — don't work around it.</li>
+      <li>Float: <b>~$3k more</b> on top of yours (BetMGM $1,500 + BetRivers $500 + Fanatics).</li>
+      <li>Hedges can go on either of your funded books — the hedge leg has no bonus attached.</li>
+      <li>Joint return = both sets of gross winnings stack. Ask the CPA.</li>
+    </ul>
+  </div>
 
   <div class="banner">
     <strong>Timing — space the two trips 6–10 days apart.</strong>
@@ -197,6 +218,12 @@
   </div>
 
   <div data-plan="az">
+  <div class="job" data-job data-who="wife">
+    <h3>Before the trip — her setup</h3>
+    <div class="check"><input type="checkbox" id="azwa"><label for="azwa">Card / bank account in her name ready to fund <span class="amt">~$3,000</span></label></div>
+    <div class="check"><input type="checkbox" id="azwb"><label for="azwb">Check each book's terms for a one-per-household rule · cross off any that have it</label></div>
+    <div class="check"><input type="checkbox" id="azwc"><label for="azwc">Apps installed on her phone, not yours</label></div>
+  </div>
   <div class="job" data-job>
     <h3>Day 1 · Thu — drive, register, qualify</h3>
     <div class="meta">Games that settle tonight: Thursday night football / MLB playoffs.</div>
@@ -243,8 +270,14 @@
 
 <script>
   (function () {
-    var KEY = 'cuterobot_checklist_v1';
-    var boxes = Array.prototype.slice.call(document.querySelectorAll('.check input[type=checkbox]'));
+    var BASE = 'cuterobot_checklist_v1';
+    var WHO_KEY = 'cuterobot_checklist_who';
+    var who = 'me';
+    try { if (localStorage.getItem(WHO_KEY) === 'wife') who = 'wife'; } catch (e) {}
+    var KEY = BASE + (who === 'wife' ? '_wife' : '');
+    function visible(b) { return who === 'wife' || !b.closest('[data-who="wife"]'); }
+    var allBoxes = Array.prototype.slice.call(document.querySelectorAll('.check input[type=checkbox]'));
+    var boxes = allBoxes;
     var azBoxes = Array.prototype.slice.call(document.querySelectorAll('[data-plan="az"] .check input[type=checkbox]'));
     var coBoxes = boxes.filter(function (b) { return azBoxes.indexOf(b) < 0; });
     var saved = {};
@@ -262,13 +295,30 @@
       fill.style.width = (set.length ? (done / set.length * 100) : 0) + '%';
     }
     function progress() {
+      coBoxes = allBoxes.filter(function (b) { return azBoxes.indexOf(b) < 0 && visible(b); });
       bar(coBoxes, document.getElementById('ptext'), document.getElementById('pbar'));
       var az = document.querySelector('[data-plan-progress="az"]');
-      bar(azBoxes, az.querySelector('.ptext'), az.querySelector('.pbar'));
+      bar(azBoxes.filter(visible), az.querySelector('.ptext'), az.querySelector('.pbar'));
     }
+    function load() {
+      saved = {};
+      try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+      boxes.forEach(function (b) { b.checked = !!saved[b.id]; paint(b); });
+      document.body.classList.toggle('who-wife', who === 'wife');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-set-who]'), function (btn) {
+        btn.setAttribute('aria-pressed', String(btn.getAttribute('data-set-who') === who));
+      });
+      progress();
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-set-who]'), function (btn) {
+      btn.addEventListener('click', function () {
+        who = btn.getAttribute('data-set-who');
+        KEY = BASE + (who === 'wife' ? '_wife' : '');
+        try { localStorage.setItem(WHO_KEY, who); } catch (e) {}
+        load();
+      });
+    });
     boxes.forEach(function (b) {
-      b.checked = !!saved[b.id];
-      paint(b);
       b.addEventListener('change', function () { paint(b); persist(); progress(); });
     });
     document.getElementById('reset').addEventListener('click', function () {
@@ -276,7 +326,7 @@
       boxes.forEach(function (b) { b.checked = false; paint(b); });
       persist(); progress();
     });
-    progress();
+    load();
   })();
 </script>
 </body>
