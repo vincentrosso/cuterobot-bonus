@@ -8,8 +8,8 @@ Guidance for Claude Code working in this repo.
 betting* (sportsbook welcome-bonus extraction): claim each book's welcome bonus once in a
 legal state, hedge every bet across two books to lock in profit regardless of outcome.
 
-Owner: Vincent Rosso (Yorba Linda, CA — no legal online betting in CA, hence the "drive to
-Colorado" framing). Target repo: `github.com/vincentrosso/cuterobot-bonus`. Host:
+Owner: Vincent Rosso (Yorba Linda, CA — no legal online betting in CA). Plan as of 2026-09-30:
+one 4-day **Arizona** stay with his wife, both claiming (see CONTEXT.md); Colorado is the fallback. Target repo: `github.com/vincentrosso/cuterobot-bonus`. Host:
 `cuterobot.tv` as a static site. Separate from the `cuterobot` monorepo.
 
 Read `CONTEXT.md` for the full backstory and every decision already made. Read `BUILD_SPEC.md`
@@ -33,7 +33,7 @@ for the original spec. This file is the short version.
 ```
 index.html      landing + honest economics / reality check (first-person, no hype)
 guide.html      the loop, hedge math, per-book SOP, two-trip structure, inline calculator
-checklist.html  dead-simple ordered checkbox run-sheet — per book: signup URL, who to bet, how much. localStorage key cuterobot_checklist_v1. self-contained (inline <style>+<script>), print-friendly
+checklist.html  dead-simple ordered checkbox run-sheet — CO two-trip plan + an "Arizona 4-day" section (own progress bar), and a Me/Wife toggle. Self-contained (inline <style>+<script>), print-friendly
 tracker.html    the tool: log bets, auto hedge stakes, P&L, gross-winnings (tax) column, CSV export
 css/style.css   one file. dark, high-contrast, monospace numerics, mobile-first
 js/tracker.js   hedge math (toDecimal / parseOdds / computeBet) + tracker UI + localStorage
@@ -53,7 +53,9 @@ qualifyingLoss, bonusExpectedValue, note }`.
 
 - `betType`: `qualifying` / `secondChance` (bonus back if promo side loses — put the underdog
   on the promo book), `bonusConversion` (bonus bet, stake not returned), `profitBoost`.
-- Odds accept American (`"+170"`, `"-190"`) or decimal; `parseOdds` disambiguates.
+- Odds accept American (`"+170"`, `"-190"`), decimal, or a Kalshi price (`"62c"`, `"62¢"`, `"0.62"`);
+  `parseOdds` disambiguates. Kalshi prices fold in the taker fee `0.07·P·(1−P)` per contract, so
+  the hedge stake is fee-correct; the tracker preview also shows contracts to buy.
 - Qualifying hedge is **bonus-adjusted**: `H = (S·dPromo − bonusValue·rate) / dHedge`, so both
   branches net the same and that equal figure is the guaranteed floor. `qualifyingLoss` is the
   out-of-pocket in the no-bonus branch.
@@ -105,6 +107,8 @@ python3 -m http.server 8080   # then http://localhost:8080
    a CPA — get the answer. **The in-app banners about this were removed at Vincent's request
    2026-08-31** (he knows the risk, didn't want the site nagging him). The tracker still has the
    `grossWinnings` column + net-after-tax line for the actual math — don't remove those.
+   Also ask: how Kalshi hedge-leg gains are taxed, and how two spouses' gross winnings stack on a
+   joint return.
 2. Re-verify every offer in `data/books.json` (they rotate monthly). The "verify" banners on
    index/tracker were also removed 2026-08-31; guide.html still has its "Verify first" one.
 3. Public vs private hosting decision (see `BUILD_SPEC.md` open items). All pages carry
@@ -114,8 +118,11 @@ python3 -m http.server 8080   # then http://localhost:8080
 
 `index.html` · `guide.html` · `checklist.html` (dead-simple ordered checkbox run-sheet — per
 book: signup URL, underdog/favorite role, dollar amounts, phased order, 6–10-day trip-spacing
-banner; self-contained inline `<style>`+`<script>`, `localStorage` key `cuterobot_checklist_v1`,
-print-friendly) · `tracker.html`. Nav is duplicated in each page's `<header>` — adding a page
+banner; self-contained inline `<style>`+`<script>`, print-friendly) · `tracker.html`.
+
+Checklist storage: `localStorage` `cuterobot_checklist_v1` (Me) and `cuterobot_checklist_v1_wife`
+(Wife), selected via `cuterobot_checklist_who`. Elements marked `data-who="wife"` only show in
+Wife mode. Box ids must stay unique across the whole page — both plans share one saved map. Nav is duplicated in each page's `<header>` — adding a page
 means editing all four.
 
 ## Tone for site copy
