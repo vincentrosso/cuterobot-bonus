@@ -1,126 +1,136 @@
 {
-  "_comment": "VERIFY every offer at covers.com or each book's CO promo page before betting. Offers rotate monthly. verified date reflects last check.",
-  "conversionRateDefault": 0.70,
+  "_comment": "Offers reread 2026-11-28 from sportsbookreview.com, rotowire.com and si.com (affiliate pages), NOT in the books' own apps. Verify in-app before betting. Extract figures are guesses.",
+  "conversionRateDefault": 0.7,
   "books": [
     {
       "name": "BetMGM",
-      "offer": "$1,500 first-bet safety net + $50 rewards",
+      "offer": "Up to $1,500 first bet OR 10 x $100 daily no-sweat tokens (sources conflict)",
       "promoType": "second_chance",
       "deposit": 1500,
-      "estExtractLow": 450,
-      "estExtractHigh": 1050,
+      "estExtractLow": 120,
+      "estExtractHigh": 750,
       "states": "all-major",
-      "terms": "Bonus bets returned only if first bet loses. Full $1,500 version available in CO/AZ/OH/NC; reduced to ~$150 in PA/NJ/MI/WV/NV/NY.",
-      "verified": "2026-06",
-      "notes": "Bet the underdog. Slowest to credit bonus (up to 72h)."
+      "terms": "Loss-only. AZ/CO/OH/IA/MD/VA/NC/MA. NJ/PA/MI get only 'bet $10, win $150'. Codes SBR1550 / ROTOBG1K.",
+      "verified": "2026-11 (web, not in-app)",
+      "notes": "A $1,500 bet needs a ~$1,965 hedge: ~$3,500 float. Tokens over 10 days are worth ~$120 on a 4-5 day stay."
     },
     {
       "name": "Fanatics",
-      "offer": "10 x $100/day bet match in FanCash (10 consecutive days)",
+      "offer": "10 x $100/day FanCash match, or $20 bet -> $350 FanCash (7 days)",
       "promoType": "multi_day_match",
       "deposit": 1000,
       "estExtractLow": 500,
       "estExtractHigh": 700,
       "states": "all-major",
-      "terms": "Requires 10 consecutive days of in-state betting. FanCash usable on bets or merch.",
-      "verified": "2026-06",
-      "notes": "Multi-day — only viable on an extended stay. Skip on test run."
+      "terms": "Win or lose. Minimum odds -200 or -500 (sources conflict). FanCash expiry reported as 24 hours or 7 days.",
+      "verified": "2026-11 (web, not in-app)",
+      "notes": "10 days for the match; ~$200-280 on a 4-5 day stay."
     },
     {
       "name": "bet365",
-      "offer": "Bet $10 → $365 bonus bets (win or lose)",
+      "offer": "Bet $10 -> $200 bonus bets (win or lose)",
       "promoType": "bonus_bets",
       "deposit": 10,
-      "estExtractLow": 105,
-      "estExtractHigh": 255,
+      "estExtractLow": 140,
+      "estExtractHigh": 140,
       "states": "all-major",
-      "terms": "Seen as low as $150 in some states/periods. VERIFY.",
-      "verified": "2026-06",
+      "terms": "Odds -500 or longer, expires 7 days. One source says it ended 2026-11-23.",
+      "verified": "2026-11 (web, not in-app)",
       "notes": "Low-risk qualifier, no hedge needed at $10 stake."
     },
     {
       "name": "FanDuel",
-      "offer": "$5/day x 7 days → $350 bonus bets",
+      "offer": "$5/day -> $50 bonus bet per day, 3-5 days ($150-250)",
       "promoType": "multi_day_bonus",
-      "deposit": 35,
-      "estExtractLow": 245,
-      "estExtractHigh": 245,
+      "deposit": 25,
+      "estExtractLow": 105,
+      "estExtractHigh": 175,
       "states": "all-major",
-      "terms": "7 consecutive in-state days.",
-      "verified": "2026-06",
-      "notes": "Multi-day — skip on test run."
+      "terms": "Win or lose; expires 7 days. Sources disagree on 3, 4 or 5 days.",
+      "verified": "2026-11 (web, not in-app)",
+      "notes": ""
     },
     {
       "name": "Caesars",
-      "offer": "Bet $1 → 10 x 100% profit boost tokens ($25 max/boost)",
-      "promoType": "profit_boost",
-      "deposit": 1,
-      "estExtractLow": 200,
+      "offer": "Varies by state: 10 x 100% profit boosts, or 5 bet resets up to $50",
+      "promoType": "varies",
+      "deposit": 10,
+      "estExtractLow": 0,
       "estExtractHigh": 400,
       "states": "all-major",
-      "terms": "Tokens expire 14 days after issue.",
-      "verified": "2026-06",
+      "terms": "Sources conflict. Boosts: $25 max stake, 14 days, $10 deposit. Resets: loss-only.",
+      "verified": "2026-11 (web, not in-app)",
       "notes": "Use boosts on near-even games. Convert on trip 2 if needed."
     },
     {
       "name": "Hard Rock Bet",
-      "offer": "Double winnings on first 10 bets ($50 max each)",
-      "promoType": "profit_boost",
-      "deposit": 500,
-      "estExtractLow": 200,
-      "estExtractHigh": 350,
-      "states": ["NJ", "PA", "OH", "AZ", "CO", "IN", "TN", "VA", "FL"],
-      "terms": "Verify CO availability.",
-      "verified": "2026-06",
-      "notes": ""
+      "offer": "Bet $5 -> 10 x $50 no-sweat tokens over 10 days",
+      "promoType": "second_chance",
+      "deposit": 10,
+      "estExtractLow": 75,
+      "estExtractHigh": 200,
+      "states": [
+        "NJ",
+        "OH",
+        "AZ",
+        "CO",
+        "VA",
+        "MI"
+      ],
+      "terms": "No-sweat tokens, not doubled winnings as in June. One per day.",
+      "verified": "2026-11 (web, not in-app)",
+      "notes": "State list: only states checked 2026-11-28. Not in IA."
     },
     {
       "name": "DraftKings",
-      "offer": "Bet $5 → $200 bonus bets instantly",
+      "offer": "Bet $5 -> $200 bonus bets, $50 every 7 days for 21 days",
       "promoType": "bonus_bets",
       "deposit": 5,
-      "estExtractLow": 130,
+      "estExtractLow": 35,
       "estExtractHigh": 140,
       "states": "all-major",
-      "terms": "Credits instantly — the one same-day conversion possible on a day trip.",
-      "verified": "2026-06",
-      "notes": "Best proof-of-loop book for a test run."
+      "terms": "Only the first $50 arrives on a short stay. Each set expires in 7 days. Offer listed to end 2026-11-29.",
+      "verified": "2026-11 (web, not in-app)",
+      "notes": ""
     },
     {
-      "name": "ESPN BET",
-      "offer": "Bet $10 → ~$150 bonus bets",
-      "promoType": "bonus_bets",
-      "deposit": 10,
-      "estExtractLow": 95,
-      "estExtractHigh": 100,
+      "name": "theScore Bet (was ESPN BET)",
+      "offer": "First-bet reset up to $1,000",
+      "promoType": "second_chance",
+      "deposit": 1000,
+      "estExtractLow": 300,
+      "estExtractHigh": 500,
       "states": "all-major",
-      "terms": "Verify current terms.",
-      "verified": "2026-06",
+      "terms": "Loss-only: refund as 5 bonus bets of 20% each, 7 days.",
+      "verified": "2026-11 (web, not in-app)",
       "notes": ""
     },
     {
       "name": "BetRivers",
-      "offer": "$500 second-chance bet",
+      "offer": "Second-chance bet: $100 AZ/OH/IA, $250 CO/NJ, $500 MD/PA/MI/VA",
       "promoType": "second_chance",
-      "deposit": 500,
-      "estExtractLow": 180,
-      "estExtractHigh": 350,
+      "deposit": 100,
+      "estExtractLow": 30,
+      "estExtractHigh": 250,
       "states": "all-major",
-      "terms": "Bonus if first bet loses.",
-      "verified": "2026-06",
-      "notes": "Bet underdog. Good test-run book at moderate float."
+      "terms": "Loss-only. Amount varies by state; IA and CO sources conflict.",
+      "verified": "2026-11 (web, not in-app)",
+      "notes": "Bet the underdog."
     },
     {
       "name": "Circa Sports",
-      "offer": "Varies — CO online registration",
-      "promoType": "varies",
+      "offer": "No sign-up bonus",
+      "promoType": "none",
       "deposit": 0,
-      "estExtractLow": 50,
-      "estExtractHigh": 200,
-      "states": ["CO", "IL"],
-      "terms": "CO allows online signup (unlike NV). Verify current offer.",
-      "verified": "2026-06",
-      "notes": "CO regional — bonus beyond the majors."
+      "estExtractLow": 0,
+      "estExtractHigh": 0,
+      "states": [
+        "CO",
+        "IL"
+      ],
+      "terms": "",
+      "verified": "2026-11 (web, not in-app)",
+      "notes": ""
     },
     {
       "name": "SuperBook",
@@ -129,10 +139,15 @@
       "deposit": 0,
       "estExtractLow": 50,
       "estExtractHigh": 150,
-      "states": ["CO", "NJ", "OH", "AZ"],
+      "states": [
+        "CO",
+        "NJ",
+        "OH",
+        "AZ"
+      ],
       "terms": "Verify current offer.",
       "verified": "2026-06",
-      "notes": "CO regional."
+      "notes": "CO regional. Not rechecked 2026-11-28."
     },
     {
       "name": "Betfred",
@@ -141,10 +156,36 @@
       "deposit": 0,
       "estExtractLow": 25,
       "estExtractHigh": 100,
-      "states": ["CO", "OH", "IA", "AZ"],
+      "states": [
+        "CO",
+        "OH",
+        "IA",
+        "AZ"
+      ],
       "terms": "Verify current offer and CO availability.",
       "verified": "2026-06",
-      "notes": "CO regional, small."
+      "notes": "CO regional, small. Not rechecked 2026-11-28."
+    },
+    {
+      "name": "Bally Bet",
+      "offer": "Bet $10 -> $50 bonus bets",
+      "promoType": "bonus_bets",
+      "deposit": 10,
+      "estExtractLow": 35,
+      "estExtractHigh": 35,
+      "states": [
+        "AZ",
+        "CO",
+        "OH",
+        "NJ",
+        "IA",
+        "MD",
+        "VA",
+        "MA"
+      ],
+      "terms": "Trigger detail not stated.",
+      "verified": "2026-11 (web, not in-app)",
+      "notes": ""
     }
   ]
 }
