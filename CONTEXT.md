@@ -6,6 +6,8 @@ Vincent Rosso, based in Yorba Linda, CA. California has no legal online sports b
 
 **Primary state now ARIZONA — one 4-day stay, no trip 2 (re-decided 2026-09-30).** Vincent + his wife each claim their own bonuses (doubles the take; see the checklist's Wife mode). Lodging is free with family in Phoenix. Flights: Southwest only (Frontier ruled out), SNA or LGB → PHX; the only sub-$300 window in October is Oct 21–28 (e.g. SNA Thu 10/22 → Mon 10/26 $246.82, LGB same dates $161.80 per person, 2026-09-30 prices). Not booked yet. Why AZ beat CO and the East Coast: welcome bonuses are one per person nationwide, so only offer size matters; AZ has the full BetMGM $1,500 (MI/PA/NJ get only "bet $10 get $150", verified Sept 2026), and MI/PA/NJ online-casino bonuses (~$400–700/person, unhedgeable) only offset that loss before paying for travel. Colorado (full BetMGM + Circa) is the fallback. Nevada is out (in-person casino registration, weak bonuses, aggressive limiting). 
 
+> The table below is from June 2026. `data/books.json` has the 2026-11-28 reread and wins where they differ.
+
 ## The nine majors (claim once each, nationwide — burn them all in one state)
 
 | Book | Offer (verify — rotates) | Deposit | Est. extract |
